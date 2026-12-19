@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>xdzsleep · Sites Index</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-subtle: #f1f3f6;
+      --text: #111827;
+      --text-muted: #5b6472;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --shadow: 0 1px 2px rgba(17, 24, 39, 0.04), 0 4px 16px rgba(17, 24, 39, 0.04);
+      --radius: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --surface: #171a21;
+        --surface-subtle: #1f242e;
+        --text: #f3f4f6;
+        --text-muted: #9ca3af;
+        --border: #2a303c;
+        --accent: #60a5fa;
+        --accent-soft: rgba(59, 130, 246, 0.14);
+        --ok-bg: rgba(34, 197, 94, 0.15);
+        --ok-text: #86efac;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    h1 {
+      margin: 4px 0 6px;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-link,
+    .refresh-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .pill-link:hover,
+    .refresh-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+    }
+
+    .search-input {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      min-width: 220px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    .card-title:hover {
+      color: var(--accent);
+    }
+
+    .live-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      white-space: nowrap;
+    }
+
+    .card-desc {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      min-height: 20px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .card-links {
+      display: flex;
+      gap: 10px;
+    }
+
+    .card-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .card-links a:hover {
+      text-decoration: underline;
+    }
+
+    .empty,
+    .notice {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    footer {
+      margin-top: 28px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    footer code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: var(--surface-subtle);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="eyebrow">xdzsleep.github.io</div>
+        <h1>Pages 索引</h1>
+        <p class="subtitle">自动追踪 <strong>@xdzsleep</strong> 下所有已开启 GitHub Pages 的公开子网页</p>
+      </div>
+      <div class="header-actions">
+        <button class="refresh-btn" id="refresh-btn" type="button">刷新列表</button>
+        <a class="pill-link" href="https://github.com/orgs/xdzsleep/repositories" target="_blank" rel="noopener noreferrer">GitHub Org ↗</a>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="meta" id="meta">
+        <span class="status-dot"></span>
+        <span>正在从 GitHub API 加载子网页…</span>
+      </div>
+      <input class="search-input" id="search" type="search" placeholder="搜索子网页名称或简介…" />
+    </div>
+
+    <main id="content"></main>
+
+    <footer>
+      <span>数据来源：<code>api.github.com/orgs/xdzsleep/repos</code>（筛选 <code>has_pages: true</code>）</span>
+      <span id="updated-at"></span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const ORG = "xdzsleep";
+      const SELF_REPO = `${ORG}.github.io`.toLowerCase();
+      const API_URL = `https://api.github.com/orgs/${ORG}/repos?per_page=100&sort=updated&type=public`;
+      const FALLBACK_SITES = [
+        {
+          name: "papers",
+          description: "Target conference deadlines, reviewer policies, and paper repo tracker",
+          html_url: `https://github.com/${ORG}/papers`,
+          homepage: `https://${ORG}.github.io/papers/`,
+          pushed_at: null,
+          fallback: true
+        }
+      ];
+
+      const metaEl = document.getElementById("meta");
+      const contentEl = document.getElementById("content");
+      const searchEl = document.getElementById("search");
+      const refreshBtn = document.getElementById("refresh-btn");
+      const updatedAtEl = document.getElementById("updated-at");
+
+      let sites = [];
+      let isFallback = false;
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function pageUrl(repo) {
+        if (repo.homepage && /^https?:\/\//i.test(repo.homepage)) {
+          return repo.homepage;
+        }
+        return `https://${ORG}.github.io/${encodeURIComponent(repo.name)}/`;
+      }
+
+      function formatDate(iso) {
+        if (!iso) return "—";
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return "—";
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function render() {
+        const q = searchEl.value.trim().toLowerCase();
+        const filtered = sites.filter((r) => {
+          if (!q) return true;
+          return (r.name || "").toLowerCase().includes(q) || (r.description || "").toLowerCase().includes(q);
+        });
+
+        const statusText = isFallback
+          ? `共 ${sites.length} 个子网页（GitHub API 暂不可用，显示保底列表）`
+          : `已自动发现 ${sites.length} 个子网页`;
+        metaEl.innerHTML = `<span class="status-dot"></span><span>${statusText}</span>`;
+
+        if (filtered.length === 0) {
+          contentEl.innerHTML = `<div class="empty">没有匹配的子网页。</div>`;
+          return;
+        }
+
+        const cards = filtered
+          .map((r) => {
+            const url = pageUrl(r);
+            return `
+              <article class="card">
+                <div>
+                  <div class="card-top">
+                    <a class="card-title" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">/${escapeHtml(r.name)}</a>
+                    <span class="live-badge">Pages</span>
+                  </div>
+                  <p class="card-desc">${escapeHtml(r.description || "暂无简介")}</p>
+                </div>
+                <div class="card-footer">
+                  <span>更新：${formatDate(r.pushed_at || r.updated_at)}</span>
+                  <div class="card-links">
+                    <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">打开网页 ↗</a>
+                    <a href="${escapeHtml(r.html_url)}" target="_blank" rel="noopener noreferrer">Repo</a>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        contentEl.innerHTML = `<div class="grid">${cards}</div>`;
+      }
+
+      async function loadSites() {
+        metaEl.innerHTML = `<span class="status-dot"></span><span>正在从 GitHub API 加载子网页…</span>`;
+        try {
+          const res = await fetch(API_URL, { headers: { Accept: "application/vnd.github+json" } });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const repos = await res.json();
+          sites = repos
+            .filter((r) => r.has_pages && r.name.toLowerCase() !== SELF_REPO && !r.archived)
+            .sort((a, b) => (b.pushed_at || "").localeCompare(a.pushed_at || ""));
+          isFallback = false;
+          const now = new Date();
+          updatedAtEl.textContent = `最近同步：${now.toLocaleTimeString("zh-CN", { hour12: false })}`;
+        } catch (err) {
+          sites = FALLBACK_SITES;
+          isFallback = true;
+          updatedAtEl.textContent = `API 请求失败（${err.message}），已切换至保底列表`;
+        }
+        render();
+      }
+
+      searchEl.addEventListener("input", render);
+      refreshBtn.addEventListener("click", loadSites);
+      loadSites();
+    })();
+  </script>
+</body>
+</html>
